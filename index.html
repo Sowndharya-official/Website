@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Layout</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+    /* Basic Reset and Variables */
+    :root {
+        /* BRAND COLORS FROM LOGO */
+        --brand-color: #007EA7;       /* The Blue from your logo */
+        --brand-dark: #003459;        /* A darker navy for the footer/text */
+        --action-color: #FF9F1C;      /* Warm Orange for buttons */
+        --action-gradient: linear-gradient(45deg, #FF9F1C, #FF5722);
+        
+        /* Layout Colors */
+        --background-color: #F8F9FA;  /* Very light grey-white for readability */
+        --secondary-color: #E9ECEF;   /* Light grey for the boxes */
+        --padding-size: 20px;
+        --text-color: #333333;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* More modern font */
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-color);
+        color: var(--text-color);
+    }
+
+    /* Utility Class for Gray Boxes - Made them lighter and cleaner */
+    .header-top-bar,
+    .main-navigation-bar,
+    .small-description,
+    .donation-box,
+    .join-community,
+    .mission-vision,
+    .image-container-1,
+    .image-container-2,
+    .blog-post {
+        background-color: white; /* Changed to white for a cleaner look */
+        border: 1px solid #ddd;  /* Subtle border */
+        border-radius: 8px;      /* Softer corners */
+        color: var(--text-color);
+    }
+
+    /* --- Header Styling --- */
+    .header-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* UPDATED: Uses your brand blue instead of cadetblue */
+        background-color: var(--brand-color); 
+        color: white;
+        padding: 15px var(--padding-size);
+        margin-bottom: 10px;
+        font-weight: bold;
+        border: none;
+    }
+
+    .hero-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .site-logo { 
+        height: 60px; /* Slightly larger to show off the logo */
+        background: white; 
+        border-radius: 20%; /* Makes the logo background circular */
+        padding: 2px;
+    }
+
+    .contact-details {
+        text-align: right;
+        font-size: 0.9em;
+        font-weight: normal;
+    }
+
+    .contact-details a { text-decoration: none; color: white; }
+
+    /* --- Navigation Bar --- */
+    .nav-container {
+        /* UPDATED: A lighter shade of your brand blue */
+        background-color: #D6EFFF; 
+        margin: 0 var(--padding-size) 20px var(--padding-size);
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .main-navigation-bar {
+        display: flex;
+        align-items: center;
+        background: transparent;
+        justify-content: space-between;
+        border: none;
+    }
+
+    .nav-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 25px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--brand-dark); /* Dark Navy text */
+        font-weight: bold;
+        font-size: 1.1em;
+        transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--brand-color); /* Turns blue on hover */
+    }
+
+    .language-switcher { font-weight: bold; }
+    .lang-link { text-decoration: none; color: var(--brand-dark); }
+
+    /* --- GRID LAYOUT --- */
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px; /* Slightly wider sidebar */
+        gap: 25px;
+        padding: 0 var(--padding-size) var(--padding-size) var(--padding-size);
+        align-items: start;
+    }
+
+    .left-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .small-description {
+        text-align: start;
+        padding: 25px;
+        font-weight: normal;
+        line-height: 1.6;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Subtle shadow */
+        border: none;
+    }
+
+    .images-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Equal width looks better usually */
+        gap: 20px;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .donation-box {
+            height: 200px;
+            background-image: url('nsmile.png'); 
+            background-size: cover;
+            background-position: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .donation-box:hover { background-image: url('2smile.png'); }
+
+    /* --- SUPER EFFECTIVE BUTTON (UPDATED COLOR) --- */
+    .super-button {
+        /* UPDATED: Matches the Orange Action color */
+        background: var(--action-gradient); 
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2em;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4); /* Orange glow */
+        transition: transform 0.1s, box-shadow 0.1s;
+        user-select: none;
+        border: 2px solid white;
+    }
+
+    .super-button:active {
+        transform: scale(0.95);
+        box-shadow: 0 2px 5px rgba(255, 159, 28, 0.4);
+    }
+
+    .join-community {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        font-weight: bold;
+        background-color: #25D366; /* WhatsApp Green */
+        color: white;
+        border: none;
+    }
+
+    .mission-vision {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 0;
+        background: transparent;
+        border: none;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+    
+    .card h3 { color: var(--brand-color); margin-top: 0; }
+
+    /* Image Containers */
+    .image-container-1, .image-container-2 { 
+        height: 250px; 
+        overflow: hidden; 
+        border: none;
+    }
+    
+    .image-container-1 img, 
+    .image-container-2 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+            transition: transform 0.3s;
+    }
+    
+    .image-container-1 img:hover, 
+    .image-container-2 img:hover {
+        transform: scale(1.05); /* Slight zoom on images */
+    }
+
+    /* Blog Post Styling */
+    .blog-post { 
+        background-color: white; 
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+        text-align: left; 
+        margin-bottom: 20px;
+        border: none;
+    }
+
+    .blog-post h3 { color: var(--brand-color); margin-top: 0; }
+    .blog-post .date { font-size: 0.9em; color: #888; font-style: italic; margin-bottom: 10px; }
+    .blog-post a { color: var(--action-color); font-weight: bold; text-decoration: none; }
+    .blog-post a:hover { text-decoration: underline; }
+
+    /* Responsiveness */
+    @media (max-width: 900px) {
+        .content-grid { grid-template-columns: 1fr; }
+        .images-row { grid-template-columns: 1fr; } 
+        .image-container-1, .image-container-2 { height: 200px; }
+    }
+
+    /* Footer Styling */
+    .site-footer {
+        /* UPDATED: Dark Navy background */
+        background-color: var(--brand-dark); 
+        color: white;
+        padding: 50px var(--padding-size) 20px;
+        margin-top: 60px;
+    }
+
+    .footer-content {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .footer-section { flex: 1; min-width: 250px; }
+
+    .footer-section h4 {
+        color: var(--action-color); /* Orange headings in footer */
+        margin-bottom: 20px;
+        font-size: 1.3em;
+        border-bottom: 2px solid var(--action-color);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: #ccc; text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--action-color); padding-left: 5px; }
+
+    .social-icons { margin-top: 20px; }
+    .social-icons a { display: inline-block; margin-right: 15px; font-size: 1.5em; color: white; text-decoration: none; }
+    .social-icons a:hover { color: var(--action-color); }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #ffffff22;
+        font-size: 0.9em;
+        color: #aaa;
+    }
+</style>
+</head>
+<body>
+
+    <header class="header-top-bar">
+        <div class="hero-section">
+            <img src="logo og.png" alt="Logo" class="site-logo">
+            <span class="name" style="font-weight:bold; font-size:1.2em;">Smile Foundation</span>
+        </div>
+        <div class="contact-details">
+            <address style="font-style:normal;">
+                Call Us: <a href="tel:+911143123700">+91-11-4312 3700</a><br>
+                Email: <a href="mailto:info@smilefoundationindia.org">info@smilefoundationindia.org</a>
+            </address>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <nav class="main-navigation-bar">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="AboutUs.html">About Us</a></li>
+                <li><a href="login.html">Volunteers Login</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="#community">Community Grp</a></li>
+                <li><a href="contactus.html">Contact Us</a></li>
+            </ul>
+            <div class="language-switcher">
+                <a href="#" class="lang-link">EN</a> / <a href="#" class="lang-link">HI</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="content-grid">
+        
+        <div class="left-content-wrapper">
+            <section class="small-description">
+                <p><strong>Smile Foundation</strong><br><br>
+                Smile Foundation is a non-profit organization dedicated to spreading hope, education, and empowerment among underprivileged communities. Founded with the belief that every small act of kindness can create a lasting change, the foundation works to uplift children and families through education, healthcare, and social welfare programs.</p>
+            </section>
+
+            <div class="images-row">
+                <div class="image-container-1">
+                    <img src="help.png" alt="Volunteers helping">
+                </div>
+                <div class="image-container-2">
+                    <img src="team.png" alt="Smile Team">
+                </div>
+            </div>
+
+            <article class="blog-post">
+                <h3>❄️ Winter Warmth Drive: Wrapping 500 Families in Hope</h3>
+                <p class="date">December 20, 2025</p>
+                <img src="Food.png" alt="Volunteers distributing blankets" style="width:100%; border-radius:4px; margin: 10px 0;">
+                <p>
+                    Last weekend, the <strong>Smile Foundation</strong> team ventured into the outskirts of Delhi for our annual "Winter Warmth" campaign. With temperatures dropping below 7°C, thousands of families in temporary shelters were at risk.
+                </p>
+                <p>
+                    Thanks to your generous donations, we successfully distributed:
+                </p>
+                <ul style="text-align: left; margin-left: 20px;">
+                    <li>500 high-quality wool blankets</li>
+                    <li>1,200 pairs of socks and gloves</li>
+                    <li>Hot meals for over 800 individuals</li>
+                </ul>
+                <p>
+                    "It’s not just about the blanket," said one of our senior volunteers, "It’s about showing them that they haven't been forgotten." 
+                    <br><br>
+                    <strong>Next Step:</strong> We are now collecting school supplies for the upcoming semester. <a href="Donation.html">Click here to support our Education Drive.</a>
+                </p>
+            </article>
+        </div> 
+
+        <aside class="sidebar">
+            <a href="Donation.html" style="text-decoration: none;">
+    <div class="donation-box" >
+        <h1>DONATION</h1>
+    </div>
+</a>
+            
+            <div style="font-weight:bold; margin-top:10px;"> What if your first donation becomes someone else’s first chance?</div>
+            
+            <div class="super-button" onclick="startConfetti()">
+                ✨ I will give them a first chance!
+            </div>
+
+            <a href="https://chat.whatsapp.com/..." target="_blank" style="text-decoration:none; color:inherit; width:100%;">
+                <div class="join-community" style="width:100%;">Join Community</div>
+            </a>
+            
+            <div class="mission-vision">
+                <div class="card">
+                    <h3>Our Mission</h3>
+                    <p>Our mission at Pledge A Smile Foundation is to bridge the gap between privilege and poverty by empowering the most vulnerable members of our society. We believe that true progress is not just about charity, but about creating sustainable pathways to independence for women, children, and youth. Through targeted initiatives in education, healthcare, and skill development, we strive to equip individuals with the tools they need to break the cycle of poverty permanently.</p>
+                </div>
+                <div class="card">
+                    <h3>Our Vision</h3>
+                    <p>We envision a nation where every child smiles with confidence and hope. A future where education opens doors to endless possibilities for every young mind. Where no child sleeps hungry, and every family has access to basic healthcare.  We believe in transforming communities through empowerment, not charity. Our vision is to nurture responsible citizens who shape a brighter tomorrow. We aim to bridge the gap between privilege and need through collective action. A society where kindness, equality, and compassion guide every decision.
+Where girls have the power to dream without limits and achieve without barriers. We strive to create safe spaces for children to learn, grow, and thrive. Our efforts work towards dignified livelihoods that uplift entire families. We see technology becoming a tool of opportunity for rural and urban youth alike. Health, hygiene, and nutrition will be rights, not luxuries. We imagine communities that stand strong in times of crisis through resilience. Every smile we protect today becomes a strength for tomorrow. We pledge to inspire the spirit of giving among individuals and institutions. Our vision champions collaboration, transparency, and sustainable change. A world where every contribution, big or small, creates ripples of transformation. We work towards a future where children don’t just survive, but truly live. And together, we dream of a nation where every smile tells a story of hope fulfilled.</p>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Smile Foundation</h4>
+                <p>Empowering underprivileged children, youth, and women through relevant education, innovative healthcare, and market-focused livelihood programmes.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>📞 +91-11-4312 3700</p>
+                <div class="social-icons">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Twitter">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Pledge A Smile Foundation. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        function startConfetti() {
+            // Duration of the effect: 5 seconds
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            // randomInRange function helper
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              
+              // Shoot confetti from two angles (left and right)
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+
+</body>
+</html>

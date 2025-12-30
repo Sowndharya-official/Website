@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - Smile Foundation</title>
+    <style>
+        /* --- 1. SITE VARIABLES --- */
+        :root {
+            --brand-color: #007EA7;       
+            --brand-dark: #003459;        
+            --action-color: #FF9F1C;      
+            --action-gradient: linear-gradient(45deg, #FF9F1C, #FF5722);
+            --bg-color: #F8F9FA;
+            --container-bg: #E9ECEF;      
+            --white: #FFFFFF;
+            --padding-size: 20px;
+            --border-radius-large: 30px;  
+            --border-radius-pill: 50px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #333;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 2. HEADER & NAVIGATION --- */
+        .header-top-bar {
+            background-color: var(--brand-color);
+            color: white;
+            padding: 15px var(--padding-size);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .site-logo { height: 50px; background: white; border-radius: 10%; padding: 2px; }
+        .contact-info { text-align: right; font-size: 0.9em; }
+
+        .nav-container {
+            background-color: #D6EFFF;
+            margin: 0 var(--padding-size) 20px;
+            padding: 10px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .nav-links {
+            list-style: none; padding: 0; margin: 0;
+            display: flex; gap: 20px; justify-content: center;
+        }
+        
+        .nav-links a { color: var(--brand-dark); font-weight: bold; }
+        .nav-links a:hover { color: var(--brand-color); }
+
+        /* --- 3. LAYOUT --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            background-color: var(--container-bg);
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            color: var(--brand-dark);
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .split-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+            min-height: 400px;
+        }
+
+        .full-width-section {
+            width: 100%;
+            min-height: 350px;
+            margin-bottom: 50px;
+        }
+
+        /* --- 4. CARD STYLING --- */
+        .project-card {
+            background-color: var(--container-bg);
+            border-radius: var(--border-radius-large);
+            position: relative;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            /* Ensures items (text/image) are spaced properly */
+            justify-content: space-between; 
+        }
+
+        /* NEW CSS CLASS: Controls the text block */
+        .project-info {
+            flex: 1; /* Takes up all available space next to image */
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-top: 40px; /* Pushes text down so it doesn't hit Label */
+            margin-bottom: 40px; /* Pushes text up so it doesn't hit Button */
+        }
+
+        /* Specific spacing for left/right alignment */
+        .project-top-left .project-info {
+            padding-right: 30px; /* Adds gap between text and image on right */
+        }
+        
+        .project-bottom .project-info {
+            padding-left: 30px; /* Adds gap between image on left and text */
+        }
+
+        .donate-card {
+            background-color: var(--container-bg);
+            border-radius: var(--border-radius-large);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items:center;
+            text-align:center;
+            font-weight: bold;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            background-image: url('kindness.png');
+            background-position: center;
+        
+        }
+
+        .donate-card:hover {
+            border-color: var(--action-color);
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .inner-img-box {
+            padding: 10px;
+            border-radius: 20px;
+            width: 250px; /* Fixed width */
+            height: 250px; /* Fixed height */
+            flex-shrink: 0; /* Prevents image from shrinking when text is long */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .inner-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .join-btn {
+            position: absolute;
+            bottom: 30px;
+            background: white;
+            color: var(--brand-dark);
+            padding: 12px 30px;
+            border-radius: var(--border-radius-pill);
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .join-btn:hover {
+            background: var(--action-gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-left { left: 40px; }
+        .btn-right { right: 40px; }
+
+        .card-label {
+            position: absolute;
+            top: 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--brand-color);
+        }
+        .label-left { left: 40px; }
+        .label-right { right: 40px; }
+
+        .site-footer {
+            background-color: var(--brand-dark);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 900px) {
+            .split-section { grid-template-columns: 1fr; }
+            .project-card { flex-direction: column; padding: 60px 20px 80px; text-align: center; }
+            .join-btn { bottom: 20px; left: 50%; transform: translateX(-50%); }
+            .btn-right { right: auto; }
+            .inner-img-box { margin-bottom: 20px; }
+            .card-label { top: 20px; left: 50%; transform: translateX(-50%); width: 100%; }
+            .project-info { padding: 0 !important; margin-top: 10px; margin-bottom: 20px; }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="header-top-bar">
+        <div class="logo-section">
+            <img src="logo og.png" alt="Logo" class="site-logo">
+            <span style="font-weight:bold; font-size:1.2em;">Smile Foundation</span>
+        </div>
+        <div class="contact-info">
+            Call Us: +91-11-4312 3700
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="AboutUs.html">About Us</a></li>
+            <li><a href="project.html" style="color:var(--brand-color);">Projects</a></li>
+            <li><a href="Donation.html">Donate</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-container">
+        
+        <h1 class="page-title">Our Ongoing Projects</h1>
+
+        <div class="split-section">
+            
+            <div class="project-card project-top-left">
+                <div class="card-label label-left">Child Education</div>
+                
+                <div class="project-info">
+                    <p>Smile Foundation believes that education is the strongest tool to break the cycle of poverty for every child. By bringing classrooms closer to underprivileged communities, we make learning accessible, hopeful, and life-changing. Each book opened and each lesson learned builds confidence, dignity, and future opportunities for young minds. We work to ensure that no child’s dreams fade due to lack of resources, guidance, or support. With every smile we protect through education, we shape a brighter and stronger tomorrow for our nation.</p>
+                </div>
+                
+                <div class="inner-img-box">
+                    <img src="Education.png" alt="Education Project">
+                </div>
+                
+                <a href="#" class="join-btn btn-left">Join now &rarr;</a>
+            </div>
+
+            <a  href="Donation.html" class="donate-card">
+                <div>
+                    <span style="font-size:2em; display:block;">&hearts;</span>
+                    DONATE<br>
+                    <span style="font-size:0.5em; font-weight:normal;">Change a life today</span>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="project-card full-width-section project-bottom">
+            <div class="card-label label-right">Women Empowerment</div>
+
+            <div class="inner-img-box">
+                <img src="women(smile).png" alt="Women Empowerment">
+            </div>
+
+            <div class="project-info">
+                <p>Women empowerment is about giving every woman the freedom, respect, and opportunity to shape her own future. It ensures that women have equal access to education, employment, healthcare, and leadership, empowering them to break stereotypes and lead with confidence. When women are supported, families grow stronger, communities become more resilient, and nations progress faster. Empowerment is not just about lifting women up—it's about removing the barriers that hold them back and recognizing their talent, strength, and potential. A society that empowers its women builds a future where equality is not a promise, but a reality.</p>
+            </div>
+
+            <a href="#" class="join-btn btn-right">Join now &rarr;</a>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        &copy; 2025 Pledge A Smile Foundation. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

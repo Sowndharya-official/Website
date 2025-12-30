@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - Smile Foundation</title>
+    <style>
+        /* --- BRAND COLORS (Matched to your new theme) --- */
+        :root {
+            --brand-color: #007EA7;       /* Blue */
+            --brand-dark: #003459;        /* Navy */
+            --action-color: #FF9F1C;      /* Orange */
+            --action-gradient: linear-gradient(45deg, #FF9F1C, #FF5722);
+            --bg-color: #F8F9FA;
+            --white: #FFFFFF;
+            --padding-size: 20px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #333;
+        }
+
+        /* --- Header & Nav (Consistent with Home) --- */
+        .header-top-bar {
+            background-color: var(--brand-color);
+            color: white;
+            padding: 15px var(--padding-size);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .hero-section { display: flex; align-items: center; gap: 15px; }
+        .site-logo { height: 50px; background: white; border-radius: 10%; padding: 2px; }
+        
+        .nav-container {
+            background-color: #D6EFFF;
+            margin: 0 var(--padding-size);
+            padding: 10px;
+            border-radius: 0 0 8px 8px; /* Rounded bottom corners only */
+        }
+        
+        .nav-links {
+            list-style: none;
+            padding: 0; margin: 0;
+            display: flex; gap: 20px;
+            justify-content: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brand-dark);
+            font-weight: bold;
+        }
+
+        /* --- DONATION PAGE LAYOUT --- */
+        .donation-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Split 50/50 */
+            max-width: 1100px;
+            margin: 40px auto;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        /* LEFT SIDE: The Appeal */
+        .donation-appeal h1 {
+            color: var(--brand-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .impact-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 30px;
+        }
+
+        .impact-list li {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--action-color);
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+        
+        .impact-icon { font-size: 1.5em; }
+
+        /* RIGHT SIDE: The Form */
+        .donation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--action-color);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--brand-dark); }
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box; /* Fixes padding issues */
+        }
+
+        /* Amount Buttons */
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .amount-btn {
+            background: white;
+            border: 2px solid var(--brand-color);
+            color: var(--brand-color);
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .amount-btn:hover, .amount-btn.selected {
+            background: var(--brand-color);
+            color: white;
+        }
+
+        /* Donate Button */
+        .donate-submit-btn {
+            width: 100%;
+            background: var(--action-gradient);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+            transition: transform 0.1s;
+        }
+
+        .donate-submit-btn:active { transform: scale(0.98); }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .payment-icon {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .payment-icon.active {
+            border-color: var(--brand-color);
+            background-color: #E3F2FD;
+            color: var(--brand-color);
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .donation-container { grid-template-columns: 1fr; }
+        }
+
+        /* Footer (Simplified) */
+        .site-footer {
+            background-color: var(--brand-dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-top-bar">
+        <div class="hero-section">
+            <img src="logo og.png" alt="Logo" class="site-logo">
+            <span style="font-weight:bold; font-size:1.2em;">Smile Foundation</span>
+        </div>
+        <div>
+            <a href="home.html" style="color:white; text-decoration:none;">&larr; Back to Home</a>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="AboutUs.html">About Us</a></li>
+            <li><a href="contactus.html">Contact Support</a></li>
+        </ul>
+    </div>
+
+    <div class="donation-container">
+        
+        <div class="donation-appeal">
+            <h1>Make a Difference Today</h1>
+            <p style="font-size: 1.1em; line-height: 1.6; color: #555;">
+                Your contribution can change a life forever. By donating to the Smile Foundation, you are ensuring that underprivileged children get the education, nutrition, and healthcare they deserve.
+            </p>
+            
+            <h3>Where does your money go?</h3>
+            <ul class="impact-list">
+                <li><span class="impact-icon">📚</span> <strong>₹500</strong> educates a child for a month.</li>
+                <li><span class="impact-icon">🍲</span> <strong>₹1,200</strong> provides mid-day meals for 10 kids.</li>
+                <li><span class="impact-icon">🧥</span> <strong>₹2,500</strong> buys winter kits (blankets & sweaters).</li>
+                <li><span class="impact-icon">👩‍🏫</span> <strong>₹5,000</strong> supports teacher training programs.</li>
+            </ul>
+        </div>
+
+        <div class="donation-card">
+            <h2 style="margin-top:0; color:var(--brand-dark);">Secure Donation</h2>
+            
+            <form id="donationForm">
+                <div class="form-group">
+                    <label class="form-label">Choose Amount</label>
+                    <div class="amount-options">
+                        <div class="amount-btn" onclick="selectAmount(500, this)">₹500</div>
+                        <div class="amount-btn" onclick="selectAmount(1200, this)">₹1,200</div>
+                        <div class="amount-btn selected" onclick="selectAmount(2500, this)">₹2,500</div>
+                        <div class="amount-btn" onclick="selectAmount(5000, this)">₹5,000</div>
+                        <div class="amount-btn" onclick="selectAmount(10000, this)">₹10,000</div>
+                        <div class="amount-btn" onclick="selectAmount('custom', this)">Custom</div>
+                    </div>
+                    <input type="number" id="customAmount" class="form-input" placeholder="Enter custom amount" value="2500">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <div class="payment-methods">
+                        <div class="payment-icon active">UPI / QR</div>
+                        <div class="payment-icon">Credit Card</div>
+                        <div class="payment-icon">Net Banking</div>
+                    </div>
+                </div>
+
+                <button type="button" class="donate-submit-btn" onclick="alert('Redirecting to Payment Gateway...')">
+                    Donate Now &hearts;
+                </button>
+                
+                <p style="text-align:center; font-size:0.8em; color:#888; margin-top:15px;">
+                    <span style="color:green;">&#128274;</span> 100% Secure Transaction. Tax Exempt under 80G.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        &copy; 2025 Pledge A Smile Foundation. All Rights Reserved.<br>
+        <span style="font-size:0.9em; color:#ccc;">Registered Non-Profit | Tax Exemption Certificate Available</span>
+    </footer>
+
+    <script>
+        function selectAmount(amount, element) {
+            // Remove 'selected' class from all buttons
+            document.querySelectorAll('.amount-btn').forEach(btn => btn.classList.remove('selected'));
+            // Add 'selected' class to clicked button
+            element.classList.add('selected');
+            
+            // Update input box
+            const input = document.getElementById('customAmount');
+            if (amount === 'custom') {
+                input.value = '';
+                input.focus();
+            } else {
+                input.value = amount;
+            }
+        }
+    </script>
+
+</body>
+</html>
